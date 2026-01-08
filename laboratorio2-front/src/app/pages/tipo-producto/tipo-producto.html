@@ -1,0 +1,44 @@
+<div class="container">
+  <h2>Gestión de Tipos de Producto</h2>
+
+  <div class="form-section">
+    <h3>{{ editandoId !== null ? 'Editar Tipo' : 'Nuevo Tipo' }}</h3>
+    <div class="form-group">
+      <label>Nombre del Tipo:</label>
+      <input type="text" [(ngModel)]="nuevoTipo.tipo" placeholder="Ingrese el nombre del tipo">
+    </div>
+    <div class="button-group">
+      <button (click)="guardarTipo()">{{ editandoId !== null ? 'Actualizar' : 'Agregar' }}</button>
+      <button (click)="limpiarFormulario()" *ngIf="editandoId !== null">Cancelar</button>
+    </div>
+    <div *ngIf="mensajeExito" class="mensaje">{{ mensajeExito }}</div>
+  </div>
+
+  <div class="list-section">
+    <h3>Lista de Tipos</h3>
+    <div *ngIf="lista.length > 0; else noData">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of lista">
+            <td>{{ t.id }}</td>
+            <td>{{ t.tipo }}</td>
+            <td>
+              <button (click)="editar(t)" class="btn-edit">Editar</button>
+              <button (click)="eliminar(t.id)" class="btn-delete">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #noData>
+      <p>No hay tipos de producto registrados</p>
+    </ng-template>
+  </div>
+</div>

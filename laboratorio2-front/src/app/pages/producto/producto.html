@@ -1,0 +1,65 @@
+<div class="container">
+  <h2>Gestión de Productos</h2>
+
+  <div class="form-section">
+    <h3>{{ editandoId !== null ? 'Editar Producto' : 'Nuevo Producto' }}</h3>
+    <div class="form-group">
+      <label>Tipo de Producto:</label>
+      <select [(ngModel)]="nuevoProducto.idTipo">
+        <option value="0">Seleccione un tipo</option>
+        <option *ngFor="let t of tipos" [value]="t.id">{{ t.tipo }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Descripción:</label>
+      <input type="text" [(ngModel)]="nuevoProducto.descripcion" placeholder="Ingrese la descripción">
+    </div>
+    <div class="form-group">
+      <label>Valor:</label>
+      <input type="number" [(ngModel)]="nuevoProducto.valor" placeholder="Ingrese el valor">
+    </div>
+    <div class="form-group">
+      <label>Costo:</label>
+      <input type="number" [(ngModel)]="nuevoProducto.costo" placeholder="Ingrese el costo">
+    </div>
+    <div class="button-group">
+      <button (click)="guardarProducto()">{{ editandoId !== null ? 'Actualizar' : 'Agregar' }}</button>
+      <button (click)="limpiarFormulario()" *ngIf="editandoId !== null">Cancelar</button>
+    </div>
+    <div *ngIf="mensajeExito" class="mensaje">{{ mensajeExito }}</div>
+  </div>
+
+  <div class="list-section">
+    <h3>Lista de Productos</h3>
+    <div *ngIf="lista.length > 0; else noData">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Valor</th>
+            <th>Costo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of lista">
+            <td>{{ p.id }}</td>
+            <td>{{ obtenerNombreTipo(p.idTipo) }}</td>
+            <td>{{ p.descripcion }}</td>
+            <td>{{ p.valor | currency }}</td>
+            <td>{{ p.costo | currency }}</td>
+            <td>
+              <button (click)="editar(p)" class="btn-edit">Editar</button>
+              <button (click)="eliminar(p.id)" class="btn-delete">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #noData>
+      <p>No hay productos registrados</p>
+    </ng-template>
+  </div>
+</div>
